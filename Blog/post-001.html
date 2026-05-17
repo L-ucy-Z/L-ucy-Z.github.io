@@ -20,181 +20,7 @@
   </style>
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['
-<body>
-  <div class="wrap">
-    <header class="top">
-      <div class="logo">LZ BLOG</div>
-      <a href="./index.html">返回博客列表</a>
-    </header>
-    <article class="card">
-      <h1>VAE 用于网格变形</h1>
-      <div class="meta">发布时间：2026-05-17</div>
-<h1>1 Variational Autoencoders for Deforming 3D Mesh Models</h1>
-<blockquote><p>Mesh VAE Pipeline</p></blockquote>
-<h2>一、整体流程</h2>
-<p><img alt="alt text" src="./assets/mesh-vae-pipeline.png" style="max-width:100%;border-radius:10px;" /></p>
-<p><strong>同拓扑3D变形网格 → 提取RIMD特征 → 归一化 → VAE编码得隐向量z → VAE解码得重建RIMD → 反归一化 → 结合模板网格重建出变形网格</strong></p>
-<h2>二、训练Pipeline</h2>
-<ol>
-<li><strong>数据输入</strong></li>
-</ol>
-<p>    一组<strong>顶点一一对应、拓扑完全相同</strong>的3D变形网格</p>
-<ol>
-<li><strong>提取RIMD特征</strong></li>
-</ol>
-<p>    - 计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</p>
-<p>    - 计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</p>
-<p>    - 拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></p>
-<ol>
-<li><strong>特征归一化</strong></li>
-</ol>
-<p>    将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
-<ol>
-<li><strong>VAE编码</strong></li>
-</ol>
-<p>    - 输入：归一化RIMD向量</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></p>
-<ol>
-<li><strong>VAE解码</strong></li>
-</ol>
-<p>    - 输入：隐向量z</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：<strong>重建的归一化RIMD向量</strong></p>
-<ol>
-<li><strong>损失优化</strong></li>
-</ol>
-<p>    总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
-<h2>三、应用</h2>
-<h3>1. 新形状生成</h3>
-<ol>
-<li>从标准高斯分布$N(0,I)$随机采样<strong>隐向量z</strong></li>
-<li>解码器输出重建归一化RIMD向量</li>
-<li>反归一化恢复原始RIMD数值范围</li>
-<li>结合<strong>模板网格</strong>，用RIMD重建算法得到<strong>全新3D变形网格</strong></li>
-</ol>
-<h3>2. 网格插值</h3>
-<ol>
-<li>对两个网格编码得到$z_1$、$z_2$</li>
-<li>在$z_1$-$z_2$之间线性插值得到一系列隐向量</li>
-<li>逐一代入解码器并重建，得到<strong>无自交、自然过渡</strong>的变形序列</li>
-</ol>
-<h3>3. 条件生成（Conditional Mesh VAE）</h3>
-<ol>
-<li>输入条件标签（动作/性别/BMI）</li>
-<li>条件编码得到带约束的隐向量z</li>
-<li>条件解码并重建，得到<strong>指定类型</strong>的3D网格</li>
-</ol>
-<h3>4. 低维嵌入与探索</h3>
-<ol>
-<li>修改先验分布为对角高斯，降低前2维方差</li>
-<li>将所有网格映射到2D隐空间完成聚类可视化</li>
-<li>在隐空间选取坐标，实时生成对应变形网格</li>
-</ol>
-<h1>2 LION: Latent Point Diffusion Models for 3D Shape Generation</h1>
-<h2>LION 模型 Pipeline</h2>
-<ol>
-<li><strong>编码</strong>：输入3D点云，经PVCNN编码器得到<strong>全局形状隐向量z₀</strong>与<strong>点结构隐码h₀</strong>，并通过KL散度约束趋近高斯分布。</li>
-<li><strong>训练扩散</strong>：冻结VAE，用两个扩散模型分别<strong>学习z₀与h₀的真实隐分布</strong>，替代原始高斯先验。</li>
-<li><strong>生成</strong>：从扩散模型采样z₀，再以z₀为条件采样h₀，经解码器输出点云。</li>
-<li><strong>后处理</strong>：结合SAP算法将点云转为<strong>平滑网格</strong>，支持体素引导、去噪、形状插值等扩展。</li>
-</ol>
-
-    </article>
-    <footer>© <span id="year"></span> 李政 · Blog</footer>
-  </div>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-</body>
-</html>
-, '
-<body>
-  <div class="wrap">
-    <header class="top">
-      <div class="logo">LZ BLOG</div>
-      <a href="./index.html">返回博客列表</a>
-    </header>
-    <article class="card">
-      <h1>VAE 用于网格变形</h1>
-      <div class="meta">发布时间：2026-05-17</div>
-<h1>1 Variational Autoencoders for Deforming 3D Mesh Models</h1>
-<blockquote><p>Mesh VAE Pipeline</p></blockquote>
-<h2>一、整体流程</h2>
-<p><img alt="alt text" src="./assets/mesh-vae-pipeline.png" style="max-width:100%;border-radius:10px;" /></p>
-<p><strong>同拓扑3D变形网格 → 提取RIMD特征 → 归一化 → VAE编码得隐向量z → VAE解码得重建RIMD → 反归一化 → 结合模板网格重建出变形网格</strong></p>
-<h2>二、训练Pipeline</h2>
-<ol>
-<li><strong>数据输入</strong></li>
-</ol>
-<p>    一组<strong>顶点一一对应、拓扑完全相同</strong>的3D变形网格</p>
-<ol>
-<li><strong>提取RIMD特征</strong></li>
-</ol>
-<p>    - 计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</p>
-<p>    - 计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</p>
-<p>    - 拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></p>
-<ol>
-<li><strong>特征归一化</strong></li>
-</ol>
-<p>    将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
-<ol>
-<li><strong>VAE编码</strong></li>
-</ol>
-<p>    - 输入：归一化RIMD向量</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></p>
-<ol>
-<li><strong>VAE解码</strong></li>
-</ol>
-<p>    - 输入：隐向量z</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：<strong>重建的归一化RIMD向量</strong></p>
-<ol>
-<li><strong>损失优化</strong></li>
-</ol>
-<p>    总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
-<h2>三、应用</h2>
-<h3>1. 新形状生成</h3>
-<ol>
-<li>从标准高斯分布$N(0,I)$随机采样<strong>隐向量z</strong></li>
-<li>解码器输出重建归一化RIMD向量</li>
-<li>反归一化恢复原始RIMD数值范围</li>
-<li>结合<strong>模板网格</strong>，用RIMD重建算法得到<strong>全新3D变形网格</strong></li>
-</ol>
-<h3>2. 网格插值</h3>
-<ol>
-<li>对两个网格编码得到$z_1$、$z_2$</li>
-<li>在$z_1$-$z_2$之间线性插值得到一系列隐向量</li>
-<li>逐一代入解码器并重建，得到<strong>无自交、自然过渡</strong>的变形序列</li>
-</ol>
-<h3>3. 条件生成（Conditional Mesh VAE）</h3>
-<ol>
-<li>输入条件标签（动作/性别/BMI）</li>
-<li>条件编码得到带约束的隐向量z</li>
-<li>条件解码并重建，得到<strong>指定类型</strong>的3D网格</li>
-</ol>
-<h3>4. 低维嵌入与探索</h3>
-<ol>
-<li>修改先验分布为对角高斯，降低前2维方差</li>
-<li>将所有网格映射到2D隐空间完成聚类可视化</li>
-<li>在隐空间选取坐标，实时生成对应变形网格</li>
-</ol>
-<h1>2 LION: Latent Point Diffusion Models for 3D Shape Generation</h1>
-<h2>LION 模型 Pipeline</h2>
-<ol>
-<li><strong>编码</strong>：输入3D点云，经PVCNN编码器得到<strong>全局形状隐向量z₀</strong>与<strong>点结构隐码h₀</strong>，并通过KL散度约束趋近高斯分布。</li>
-<li><strong>训练扩散</strong>：冻结VAE，用两个扩散模型分别<strong>学习z₀与h₀的真实隐分布</strong>，替代原始高斯先验。</li>
-<li><strong>生成</strong>：从扩散模型采样z₀，再以z₀为条件采样h₀，经解码器输出点云。</li>
-<li><strong>后处理</strong>：结合SAP算法将点云转为<strong>平滑网格</strong>，支持体素引导、去噪、形状插值等扩展。</li>
-</ol>
-
-    </article>
-    <footer>© <span id="year"></span> 李政 · Blog</footer>
-  </div>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-</body>
-</html>
-], ['\\(', '\\)']], displayMath: [['$','$'], ['\\[','\\]']] },
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['',''], ['\\[','\\]']] },
       svg: { fontCache: 'global' }
     };
   </script>
@@ -218,33 +44,39 @@
 <ol>
 <li><strong>数据输入</strong></li>
 </ol>
-<p>    一组<strong>顶点一一对应、拓扑完全相同</strong>的3D变形网格</p>
+<p>一组<strong>顶点一一对应、拓扑完全相同</strong>的3D变形网格</p>
 <ol>
 <li><strong>提取RIMD特征</strong></li>
 </ol>
-<p>    - 计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</p>
-<p>    - 计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</p>
-<p>    - 拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></p>
+<ul>
+<li>计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</li>
+<li>计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</li>
+<li>拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></li>
+</ul>
 <ol>
 <li><strong>特征归一化</strong></li>
 </ol>
-<p>    将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
+<p>将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
 <ol>
 <li><strong>VAE编码</strong></li>
 </ol>
-<p>    - 输入：归一化RIMD向量</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></p>
+<ul>
+<li>输入：归一化RIMD向量</li>
+<li>网络：全连接层+BatchNorm+LeakyReLU</li>
+<li>输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></li>
+</ul>
 <ol>
 <li><strong>VAE解码</strong></li>
 </ol>
-<p>    - 输入：隐向量z</p>
-<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
-<p>    - 输出：<strong>重建的归一化RIMD向量</strong></p>
+<ul>
+<li>输入：隐向量z</li>
+<li>网络：全连接层+BatchNorm+LeakyReLU</li>
+<li>输出：<strong>重建的归一化RIMD向量</strong></li>
+</ul>
 <ol>
 <li><strong>损失优化</strong></li>
 </ol>
-<p>    总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
+<p>总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
 <h2>三、应用</h2>
 <h3>1. 新形状生成</h3>
 <ol>
@@ -279,11 +111,9 @@
 <li><strong>生成</strong>：从扩散模型采样z₀，再以z₀为条件采样h₀，经解码器输出点云。</li>
 <li><strong>后处理</strong>：结合SAP算法将点云转为<strong>平滑网格</strong>，支持体素引导、去噪、形状插值等扩展。</li>
 </ol>
-
     </article>
     <footer>© <span id="year"></span> 李政 · Blog</footer>
   </div>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
-
