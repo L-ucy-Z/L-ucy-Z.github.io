@@ -17,15 +17,7 @@
     p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:20px}code{background:#fff;border:1px solid var(--border);padding:1px 6px;border-radius:6px}
     blockquote{border-left:3px solid var(--border);padding-left:12px;margin:0 0 12px;color:var(--muted)}
     footer{margin-top:22px;color:var(--muted);font-size:.95rem}
-  </style>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['',''], ['\\[','\\]']] },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-</head>
+  </style>`r`n</head>
 <body>
   <div class="wrap">
     <header class="top">
@@ -49,21 +41,21 @@
 <li><strong>提取RIMD特征</strong></li>
 </ol>
 <ul>
-<li>计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</li>
-<li>计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</li>
-<li>拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></li>
+<li>计算顶点变形梯度，分解为旋转R<sub>i</sub>与缩放剪切S<sub>i</sub></li>
+<li>计算边旋转差dR<sub>ij</sub> = R<sub>i</sub><sup>T</sup>R<sub>j</sub>，取矩阵对数log(dR<sub>ij</sub>)</li>
+<li>拼接所有顶点S<sub>i</sub> + 所有边log(dR<sub>ij</sub>)，得到<strong>RIMD一维高维向量</strong></li>
 </ul>
 <ol>
 <li><strong>特征归一化</strong></li>
 </ol>
-<p>将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
+<p>将RIMD向量线性映射到[-0.9, 0.9]，适配tanh激活函数</p>
 <ol>
 <li><strong>VAE编码</strong></li>
 </ol>
 <ul>
 <li>输入：归一化RIMD向量</li>
 <li>网络：全连接层+BatchNorm+LeakyReLU</li>
-<li>输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></li>
+<li>输出：隐分布均值μ、方差σ，重参数化采样得到<strong>隐向量z（默认128维）</strong></li>
 </ul>
 <ol>
 <li><strong>VAE解码</strong></li>
@@ -76,19 +68,19 @@
 <ol>
 <li><strong>损失优化</strong></li>
 </ol>
-<p>总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
+<p>总损失 = α×MSE重建损失 + KL散度（α=10<sup>6</sup>，Adam优化，学习率0.001）</p>
 <h2>三、应用</h2>
 <h3>1. 新形状生成</h3>
 <ol>
-<li>从标准高斯分布$N(0,I)$随机采样<strong>隐向量z</strong></li>
+<li>从标准高斯分布N(0, I)随机采样<strong>隐向量z</strong></li>
 <li>解码器输出重建归一化RIMD向量</li>
 <li>反归一化恢复原始RIMD数值范围</li>
 <li>结合<strong>模板网格</strong>，用RIMD重建算法得到<strong>全新3D变形网格</strong></li>
 </ol>
 <h3>2. 网格插值</h3>
 <ol>
-<li>对两个网格编码得到$z_1$、$z_2$</li>
-<li>在$z_1$-$z_2$之间线性插值得到一系列隐向量</li>
+<li>对两个网格编码得到z<sub>1</sub>、z<sub>2</sub></li>
+<li>在z<sub>1</sub>-z<sub>2</sub>之间线性插值得到一系列隐向量</li>
 <li>逐一代入解码器并重建，得到<strong>无自交、自然过渡</strong>的变形序列</li>
 </ol>
 <h3>3. 条件生成（Conditional Mesh VAE）</h3>
