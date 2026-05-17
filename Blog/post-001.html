@@ -14,7 +14,8 @@
     .wrap{max-width:900px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.08em}a{color:var(--accent2);text-decoration:none;font-weight:600}
     .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
     h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0 0 12px}.meta{color:var(--muted);font-size:.92rem;margin-bottom:16px}
-    p{margin:0 0 12px}ul{margin:0 0 14px;padding-left:20px}code{background:#fff;border:1px solid var(--border);padding:1px 6px;border-radius:6px}
+    p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:20px}code{background:#fff;border:1px solid var(--border);padding:1px 6px;border-radius:6px}
+    blockquote{border-left:3px solid var(--border);padding-left:12px;margin:0 0 12px;color:var(--muted)}
     footer{margin-top:22px;color:var(--muted);font-size:.95rem}
   </style>
 </head>
@@ -27,7 +28,77 @@
     <article class="card">
       <h1>VAE 用于网格变形</h1>
       <div class="meta">发布时间：2026-05-17</div>
-<h1>1 Variational Autoencoders for Deforming 3D Mesh Models <code>n> Mesh VAE Pipeline</code>n## 涓€銆佹暣浣撴祦绋?<code>n</code>n<img alt="alt text" src="image.png" style="max-width:100%;border-radius:10px;" /><code>n</code>n<strong>鍚屾嫇鎵?D鍙樺舰缃戞牸 鈫?鎻愬彇RIMD鐗瑰緛 鈫?褰掍竴鍖?鈫?VAE缂栫爜寰楅殣鍚戦噺z 鈫?VAE瑙ｇ爜寰楅噸寤篟IMD 鈫?鍙嶅綊涓€鍖?鈫?缁撳悎妯℃澘缃戞牸閲嶅缓鍑哄彉褰㈢綉鏍?*<code>n</code>n## 浜屻€佽缁働ipeline<code>n1. </strong>鏁版嵁杈撳叆<strong></code>n    涓€缁?*椤剁偣涓€涓€瀵瑰簲銆佹嫇鎵戝畬鍏ㄧ浉鍚?*鐨?D鍙樺舰缃戞牸<code>n2. </strong>鎻愬彇RIMD鐗瑰緛<strong></code>n    - 璁＄畻椤剁偣鍙樺舰姊害锛屽垎瑙ｄ负鏃嬭浆$R_i$涓庣缉鏀惧壀鍒?S_i$<code>n    - 璁＄畻杈规棆杞樊$dR_{ij}=R_i^TR_j$锛屽彇鐭╅樀瀵规暟$log(dR_{ij})$</code>n    - 鎷兼帴鎵€鏈夐《鐐?S_i$ + 鎵€鏈夎竟$log(dR_{ij})$锛屽緱鍒?*RIMD涓€缁撮珮缁村悜閲?*<code>n3. </strong>鐗瑰緛褰掍竴鍖?*</code>n    灏哛IMD鍚戦噺绾挎€ф槧灏勫埌$[-0.9, 0.9]$锛岄€傞厤tanh婵€娲诲嚱鏁?<code>n4. <strong>VAE缂栫爜</strong></code>n    - 杈撳叆锛氬綊涓€鍖朢IMD鍚戦噺<code>n    - 缃戠粶锛氬叏杩炴帴灞?BatchNorm+LeakyReLU</code>n    - 杈撳嚭锛氶殣鍒嗗竷鍧囧€?渭$銆佹柟宸?蟽$锛岄噸鍙傛暟鍖栭噰鏍峰緱鍒?*闅愬悜閲弞锛堥粯璁?28缁达級<strong><code>n5. </strong>VAE瑙ｇ爜<strong></code>n    - 杈撳叆锛氶殣鍚戦噺z<code>n    - 缃戠粶锛氬叏杩炴帴灞?BatchNorm+LeakyReLU</code>n    - 杈撳嚭锛?*閲嶅缓鐨勫綊涓€鍖朢IMD鍚戦噺</strong><code>n6. <strong>鎹熷け浼樺寲</strong></code>n    鎬绘崯澶?= $\alpha脳MSE閲嶅缓鎹熷け + KL鏁ｅ害$锛?伪=10^6$锛孉dam浼樺寲锛屽涔犵巼0.001锛?<code>n</code>n## 涓夈€佸簲鐢?<code>n### 1. 鏂板舰鐘剁敓鎴?</code>n1. 浠庢爣鍑嗛珮鏂垎甯?N(0,I)$闅忔満閲囨牱<strong>闅愬悜閲弞</strong><code>n2. 瑙ｇ爜鍣ㄨ緭鍑洪噸寤哄綊涓€鍖朢IMD鍚戦噺</code>n3. 鍙嶅綊涓€鍖栨仮澶嶅師濮婻IMD鏁板€艰寖鍥?<code>n4. 缁撳悎<strong>妯℃澘缃戞牸</strong>锛岀敤RIMD閲嶅缓绠楁硶寰楀埌<strong>鍏ㄦ柊3D鍙樺舰缃戞牸</strong></code>n<code>n### 2. 缃戞牸鎻掑€?</code>n1. 瀵逛袱涓綉鏍肩紪鐮佸緱鍒?z_1$銆?z_2$<code>n2. 鍦?z_1$-$z_2$涔嬮棿绾挎€ф彃鍊煎緱鍒颁竴绯诲垪闅愬悜閲?</code>n3. 閫愪竴浠ｅ叆瑙ｇ爜鍣ㄥ苟閲嶅缓锛屽緱鍒?*鏃犺嚜浜ゃ€佽嚜鐒惰繃娓?*鐨勫彉褰㈠簭鍒?<code>n</code>n### 3. 鏉′欢鐢熸垚锛圕onditional Mesh VAE锛?<code>n1. 杈撳叆鏉′欢鏍囩锛堝姩浣?鎬у埆/BMI锛?</code>n2. 鏉′欢缂栫爜寰楀埌甯︾害鏉熺殑闅愬悜閲弞<code>n3. 鏉′欢瑙ｇ爜骞堕噸寤猴紝寰楀埌<strong>鎸囧畾绫诲瀷</strong>鐨?D缃戞牸</code>n<code>n### 4. 浣庣淮宓屽叆涓庢帰绱?</code>n1. 淇敼鍏堥獙鍒嗗竷涓哄瑙掗珮鏂紝闄嶄綆鍓?缁存柟宸?<code>n2. 灏嗘墍鏈夌綉鏍兼槧灏勫埌2D闅愮┖闂村畬鎴愯仛绫诲彲瑙嗗寲</code>n3. 鍦ㄩ殣绌洪棿閫夊彇鍧愭爣锛屽疄鏃剁敓鎴愬搴斿彉褰㈢綉鏍?<code>n</code>n# 2 LION: Latent Point Diffusion Models for 3D Shape Generation<code>n</code>n## LION 妯″瀷 Pipeline<code>n1. <strong>缂栫爜</strong>锛氳緭鍏?D鐐逛簯锛岀粡PVCNN缂栫爜鍣ㄥ緱鍒?*鍏ㄥ眬褰㈢姸闅愬悜閲弞鈧€<strong>涓?*鐐圭粨鏋勯殣鐮乭鈧€</strong>锛屽苟閫氳繃KL鏁ｅ害绾︽潫瓒嬭繎楂樻柉鍒嗗竷銆?</code>n2. <strong>璁粌鎵╂暎</strong>锛氬喕缁揤AE锛岀敤涓や釜鎵╂暎妯″瀷鍒嗗埆<strong>瀛︿範z鈧€涓巋鈧€鐨勭湡瀹為殣鍒嗗竷</strong>锛屾浛浠ｅ師濮嬮珮鏂厛楠屻€?<code>n3. <strong>鐢熸垚</strong>锛氫粠鎵╂暎妯″瀷閲囨牱z鈧€锛屽啀浠鈧€涓烘潯浠堕噰鏍穐鈧€锛岀粡瑙ｇ爜鍣ㄨ緭鍑虹偣浜戙€?</code>n4. <strong>鍚庡鐞?*锛氱粨鍚圫AP绠楁硶灏嗙偣浜戣浆涓?*骞虫粦缃戞牸</strong>锛屾敮鎸佷綋绱犲紩瀵笺€佸幓鍣€佸舰鐘舵彃鍊肩瓑鎵╁睍銆?`n</h1>
+<h1>1 Variational Autoencoders for Deforming 3D Mesh Models</h1>
+<blockquote><p>Mesh VAE Pipeline</p></blockquote>
+<h2>一、整体流程</h2>
+<p><img alt="alt text" src="./assets/mesh-vae-pipeline.png" style="max-width:100%;border-radius:10px;" /></p>
+<p><strong>同拓扑3D变形网格 → 提取RIMD特征 → 归一化 → VAE编码得隐向量z → VAE解码得重建RIMD → 反归一化 → 结合模板网格重建出变形网格</strong></p>
+<h2>二、训练Pipeline</h2>
+<ol>
+<li><strong>数据输入</strong></li>
+</ol>
+<p>    一组<strong>顶点一一对应、拓扑完全相同</strong>的3D变形网格</p>
+<ol>
+<li><strong>提取RIMD特征</strong></li>
+</ol>
+<p>    - 计算顶点变形梯度，分解为旋转$R_i$与缩放剪切$S_i$</p>
+<p>    - 计算边旋转差$dR_{ij}=R_i^TR_j$，取矩阵对数$log(dR_{ij})$</p>
+<p>    - 拼接所有顶点$S_i$ + 所有边$log(dR_{ij})$，得到<strong>RIMD一维高维向量</strong></p>
+<ol>
+<li><strong>特征归一化</strong></li>
+</ol>
+<p>    将RIMD向量线性映射到$[-0.9, 0.9]$，适配tanh激活函数</p>
+<ol>
+<li><strong>VAE编码</strong></li>
+</ol>
+<p>    - 输入：归一化RIMD向量</p>
+<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
+<p>    - 输出：隐分布均值$μ$、方差$σ$，重参数化采样得到<strong>隐向量z（默认128维）</strong></p>
+<ol>
+<li><strong>VAE解码</strong></li>
+</ol>
+<p>    - 输入：隐向量z</p>
+<p>    - 网络：全连接层+BatchNorm+LeakyReLU</p>
+<p>    - 输出：<strong>重建的归一化RIMD向量</strong></p>
+<ol>
+<li><strong>损失优化</strong></li>
+</ol>
+<p>    总损失 = $\alpha×MSE重建损失 + KL散度$（$α=10^6$，Adam优化，学习率0.001）</p>
+<h2>三、应用</h2>
+<h3>1. 新形状生成</h3>
+<ol>
+<li>从标准高斯分布$N(0,I)$随机采样<strong>隐向量z</strong></li>
+<li>解码器输出重建归一化RIMD向量</li>
+<li>反归一化恢复原始RIMD数值范围</li>
+<li>结合<strong>模板网格</strong>，用RIMD重建算法得到<strong>全新3D变形网格</strong></li>
+</ol>
+<h3>2. 网格插值</h3>
+<ol>
+<li>对两个网格编码得到$z_1$、$z_2$</li>
+<li>在$z_1$-$z_2$之间线性插值得到一系列隐向量</li>
+<li>逐一代入解码器并重建，得到<strong>无自交、自然过渡</strong>的变形序列</li>
+</ol>
+<h3>3. 条件生成（Conditional Mesh VAE）</h3>
+<ol>
+<li>输入条件标签（动作/性别/BMI）</li>
+<li>条件编码得到带约束的隐向量z</li>
+<li>条件解码并重建，得到<strong>指定类型</strong>的3D网格</li>
+</ol>
+<h3>4. 低维嵌入与探索</h3>
+<ol>
+<li>修改先验分布为对角高斯，降低前2维方差</li>
+<li>将所有网格映射到2D隐空间完成聚类可视化</li>
+<li>在隐空间选取坐标，实时生成对应变形网格</li>
+</ol>
+<h1>2 LION: Latent Point Diffusion Models for 3D Shape Generation</h1>
+<h2>LION 模型 Pipeline</h2>
+<ol>
+<li><strong>编码</strong>：输入3D点云，经PVCNN编码器得到<strong>全局形状隐向量z₀</strong>与<strong>点结构隐码h₀</strong>，并通过KL散度约束趋近高斯分布。</li>
+<li><strong>训练扩散</strong>：冻结VAE，用两个扩散模型分别<strong>学习z₀与h₀的真实隐分布</strong>，替代原始高斯先验。</li>
+<li><strong>生成</strong>：从扩散模型采样z₀，再以z₀为条件采样h₀，经解码器输出点云。</li>
+<li><strong>后处理</strong>：结合SAP算法将点云转为<strong>平滑网格</strong>，支持体素引导、去噪、形状插值等扩展。</li>
+</ol>
+
     </article>
     <footer>© <span id="year"></span> 李政 · Blog</footer>
   </div>
